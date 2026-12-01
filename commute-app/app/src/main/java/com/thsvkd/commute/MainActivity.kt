@@ -15,7 +15,7 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.runBlocking
 
-/** 설정 한 장. 정문 좌표와 반경, 마감 시각, 텔레그램 봇을 넣고 저장하면 지오펜스를 건다. */
+/** 설정 한 장. 집 좌표와 반경, 마감 시각, 텔레그램 봇을 넣고 저장하면 지오펜스를 건다. */
 class MainActivity : Activity() {
 
     private lateinit var lat: EditText
@@ -43,7 +43,7 @@ class MainActivity : Activity() {
             }.also { column.addView(it) }
 
         val decimal = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED
-        label("정문 위치 (보안 게이트 바깥)")
+        label("집 위치 (이 반경을 벗어나면 출발로 봅니다)")
         lat = field("위도 예: 37.2xxxxx", prefs.raw("lat"), decimal)
         lng = field("경도 예: 127.4xxxxx", prefs.raw("lng"), decimal)
         column.addView(Button(this).apply {
@@ -52,7 +52,7 @@ class MainActivity : Activity() {
         })
         label("반경 (미터)")
         radius = field("150", prefs.rawInt("radiusM", 150).toString(), InputType.TYPE_CLASS_NUMBER)
-        label("성공 마감 (이 분까지 성공)")
+        label("집 출발 마감 (이 분까지 나서면 성공)")
         deadline = field("08:45", hhmm(prefs.rawInt("deadline", 8 * 60 + 45)), InputType.TYPE_CLASS_DATETIME)
         label("텔레그램 봇 토큰")
         token = field("123456:ABC...", prefs.raw("token"), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
@@ -63,7 +63,7 @@ class MainActivity : Activity() {
             setOnClickListener { save() }
         })
         column.addView(Button(this).apply {
-            text = "도착 테스트 보내기"
+            text = "출발 테스트 보내기"
             setOnClickListener { sendArrivalTest() }
         })
         status = TextView(this).apply { setPadding(0, pad, 0, 0) }
@@ -92,11 +92,11 @@ class MainActivity : Activity() {
             append(
                 when {
                     Prefs(this@MainActivity).config() == null -> "설정을 모두 채우고 저장해 주세요."
-                    !canWatch(this@MainActivity) -> "위치 권한을 '항상 허용'으로 켜야 정문 진입을 감지합니다."
+                    !canWatch(this@MainActivity) -> "위치 권한을 '항상 허용'으로 켜야 집을 나서는 것을 감지합니다."
                     watching && Prefs(this@MainActivity).geofenceError.isNotEmpty() ->
                         "지오펜스 등록이 거절되었습니다(${Prefs(this@MainActivity).geofenceError}). " +
                             "위치와 'Google 위치 정확도'를 켜고 다시 열어 주세요."
-                    watching -> "감시 중입니다. 평일 06:00~11:00에 정문 반경에 들어가면 하루 한 번 보냅니다."
+                    watching -> "감시 중입니다. 평일 06:00~11:00에 집 반경을 벗어나면 하루 한 번 보냅니다."
                     else -> "지오펜스를 걸지 못했습니다."
                 }
             )
@@ -120,7 +120,7 @@ class MainActivity : Activity() {
         showStatus("확인 메시지를 보내는 중입니다…")
         Thread {
             val result = runBlocking {
-                sendOverCellular(this@MainActivity, config.token, config.chatId, "출근 인증 연결 확인: 평일 아침 정문에 들어서면 이 채팅으로 보냅니다.")
+                sendOverCellular(this@MainActivity, config.token, config.chatId, "출근 인증 연결 확인: 평일 아침 집을 나서면 이 채팅으로 보냅니다.")
             }
             runOnUiThread {
                 showStatus(result.fold({ "모바일 데이터로 확인 메시지를 보냈습니다." }, { "보내지 못했습니다. ${it.message}" }))
@@ -129,7 +129,7 @@ class MainActivity : Activity() {
     }
 
     /**
-     * 정문에 지금 도착한 것처럼 메시지를 백그라운드 작업으로 건다. 지오펜스 진입과 같은 작업·재시도
+     * 지금 집을 나선 것처럼 메시지를 백그라운드 작업으로 건다. 지오펜스 이탈과 같은 작업·재시도
      * 경로를 타므로, 아침을 기다리지 않고 끝까지 확인할 수 있다. 하루 한 번 표시는 건드리지 않는다.
      */
     private fun sendArrivalTest() {
@@ -140,7 +140,7 @@ class MainActivity : Activity() {
         }
         val now = java.time.LocalDateTime.now()
         queueReport(this, "test-${System.currentTimeMillis()}", "[테스트] " + commuteText(now, config.deadlineMinutes))
-        showStatus("도착 테스트를 걸었습니다. 모바일 데이터가 있으면 몇 초 안에 텔레그램에 [테스트] 메시지가 옵니다.")
+        showStatus("출발 테스트를 걸었습니다. 모바일 데이터가 있으면 몇 초 안에 텔레그램에 [테스트] 메시지가 옵니다.")
     }
 
     /** 위치 권한이 모자라면 요청하고 true. 백그라운드 권한은 앞 권한을 받은 뒤 따로 요청해야 한다. */

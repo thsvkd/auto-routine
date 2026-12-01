@@ -32,8 +32,8 @@ class RulesTest {
 
     @Test
     fun textCarriesVerdictTimeAndDeadline() {
-        assertEquals("출근 인증 성공 08:43:07 (마감 08:45)", commuteText(tue(8, 43, 7), deadline))
-        assertEquals("출근 인증 실패 08:46:00 (마감 08:45)", commuteText(tue(8, 46, 0), deadline))
+        assertEquals("출근 인증 성공: 08:43:07 집 출발 (마감 08:45)", commuteText(tue(8, 43, 7), deadline))
+        assertEquals("출근 인증 실패: 08:46:00 집 출발 (마감 08:45)", commuteText(tue(8, 46, 0), deadline))
     }
 
     @Test

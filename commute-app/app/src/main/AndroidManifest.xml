@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 정문 지오펜스. 앱이 닫혀 있어도 감지하려면 백그라운드 위치가 필요하다. -->
+    <!-- 집 지오펜스(벗어나는 순간). 앱이 닫혀 있어도 감지하려면 백그라운드 위치가 필요하다. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
