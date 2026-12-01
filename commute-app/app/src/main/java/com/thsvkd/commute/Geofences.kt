@@ -49,7 +49,10 @@ fun registerGeofence(context: Context): Boolean {
         context, 0, Intent(context, GeofenceReceiver::class.java),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
     )
+    // 위치나 Google 위치 정확도가 꺼져 있으면 여기서 거절된다. 화면에 띄우려고 남겨 둔다.
     LocationServices.getGeofencingClient(context).addGeofences(request, pending)
+        .addOnSuccessListener { Prefs(context).geofenceError = "" }
+        .addOnFailureListener { Prefs(context).geofenceError = it.message.orEmpty().ifBlank { "알 수 없는 오류" } }
     return true
 }
 
@@ -66,14 +69,19 @@ class GeofenceReceiver : BroadcastReceiver() {
         val today = arrival.toLocalDate().toString()
         if (prefs.lastQueuedDate == today) return
         prefs.lastQueuedDate = today
-        WorkManager.getInstance(context).enqueueUniqueWork(
-            "report-$today",
-            ExistingWorkPolicy.KEEP,
-            OneTimeWorkRequestBuilder<ReportWorker>()
-                .setInputData(workDataOf(ReportWorker.KEY_TEXT to commuteText(arrival, config.deadlineMinutes)))
-                .build(),
-        )
+        queueReport(context, "report-$today", commuteText(arrival, config.deadlineMinutes))
     }
+}
+
+/** 지오펜스 진입과 화면의 도착 테스트가 같은 길로 보낸다. 같은 이름의 작업이 이미 있으면 그대로 둔다. */
+fun queueReport(context: Context, name: String, text: String) {
+    WorkManager.getInstance(context).enqueueUniqueWork(
+        name,
+        ExistingWorkPolicy.KEEP,
+        OneTimeWorkRequestBuilder<ReportWorker>()
+            .setInputData(workDataOf(ReportWorker.KEY_TEXT to text))
+            .build(),
+    )
 }
 
 /** 재부팅과 앱 업데이트 뒤에는 지오펜스가 사라지므로 다시 건다. */

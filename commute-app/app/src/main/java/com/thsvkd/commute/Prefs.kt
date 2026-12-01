@@ -37,6 +37,11 @@ class Prefs(context: Context) {
             .apply()
     }
 
+    /** 마지막 지오펜스 등록이 거절된 이유. 성공하면 비운다. */
+    var geofenceError: String
+        get() = sp.getString("geofenceError", "").orEmpty()
+        set(value) = sp.edit().putString("geofenceError", value).apply()
+
     /** 오늘 이미 보낼 메시지를 걸어 두었는지. 지오펜스를 여러 번 드나들어도 하루 한 번만 보낸다. */
     var lastQueuedDate: String
         get() = sp.getString("lastQueuedDate", "").orEmpty()

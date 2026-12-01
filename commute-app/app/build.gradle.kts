@@ -11,8 +11,8 @@ android {
         applicationId = "com.thsvkd.commute"
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     // 서명 자격 증명은 저장소가 아니라 Doppler 에 두고 scripts/release-play.sh 가 빌드 때만 넘긴다.
