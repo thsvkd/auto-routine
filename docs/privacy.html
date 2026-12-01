@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출근 인증 개인정보처리방침</title>
+<style>
+  :root { --bg: #f6f5fb; --fg: #1d1b26; --muted: #625d75; --card: #ffffff; --line: #e4e1ef; --accent: #6a4fe0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15131c; --fg: #ece9f6; --muted: #a39db8; --card: #1e1b28; --line: #2e2a3b; --accent: #a996ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; margin-top: 20px; }
+  a { color: var(--accent); }
+  ul { padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+<h1>출근 인증 개인정보처리방침</h1>
+<p class="muted">시행일: 2026년 12월 1일 · 앱 패키지 com.thsvkd.commute</p>
+<div class="card">
+<p><b>요약:</b> 출근 인증은 사용자가 정한 지점(회사 정문 등)에 평일 아침 들어선 시각을 사용자가 등록한 텔레그램 채팅으로 한 줄 보내는 앱입니다.
+위치 좌표와 이동 경로는 기기 밖으로 보내지 않고, 운영자는 어떤 정보도 받지 않습니다.</p>
+</div>
+
+<h2>1. 다루는 정보</h2>
+<ul>
+<li><b>위치</b>: 사용자가 지정한 지점 반경에 들어갔는지 알기 위해 Android 지오펜스(Google Play 서비스)를 씁니다. 앱이 닫혀 있어도 감지해야 하므로 백그라운드 위치 권한(항상 허용)을 요청합니다. 앱은 위치 기록을 저장하지 않습니다.</li>
+<li><b>설정</b>: 지정 지점의 위도·경도, 반경, 성공 마감 시각, 텔레그램 봇 토큰과 채팅 ID, 마지막으로 보낸 날짜를 이 기기 안에 저장합니다.</li>
+</ul>
+<p>이름, 연락처, 계정, 광고 ID, 기기 식별자는 수집하지 않습니다.</p>
+
+<h2>2. 쓰는 목적</h2>
+<p>평일 06:00~11:00에 지정 지점에 처음 들어선 시각과, 그 시각이 마감 안인지(성공·실패)를 하루 한 번 사용자의 텔레그램 채팅으로 알리는 데만 씁니다.</p>
+
+<h2>3. 보관 위치와 전송</h2>
+<ul>
+<li>설정은 이 기기 안의 앱 전용 저장소에만 둡니다. Android 자동 백업에서 빼 두었습니다.</li>
+<li>보내는 내용은 "출근 인증 성공 08:43:07 (마감 08:45)" 같은 한 줄뿐이며, 사용자가 등록한 텔레그램 봇을 통해 텔레그램(Telegram Messenger)으로 갑니다. 좌표나 경로는 보내지 않습니다.</li>
+<li>전송은 모바일 데이터 망으로만 합니다. 기기가 Wi-Fi에 연결되어 있어도 그 망을 쓰지 않습니다.</li>
+<li>운영자의 서버는 없고, 광고와 분석 도구도 쓰지 않습니다.</li>
+</ul>
+
+<h2>4. 보관 기간과 삭제</h2>
+<ul>
+<li>설정은 사용자가 바꾸거나 앱을 지울 때까지 기기에 남습니다. 앱을 지우면 모두 지워집니다.</li>
+<li>텔레그램으로 보낸 메시지는 텔레그램 채팅에서 지울 수 있습니다.</li>
+</ul>
+
+<h2>5. 권한</h2>
+<p>위치(정확한 위치, 백그라운드 위치), 인터넷과 모바일 데이터 망 선택, 재부팅 뒤 지오펜스를 다시 걸기 위한 부팅 완료 수신 권한을 씁니다. 위치 권한은 시스템 설정에서 언제든 끌 수 있으며, 끄면 감지와 전송이 멈춥니다.</p>
+
+<h2>6. 아동</h2>
+<p>만 14세 미만 아동을 대상으로 하지 않습니다.</p>
+
+<h2>7. 변경</h2>
+<p>다루는 정보나 보내는 곳이 바뀌면 이 문서를 고치고 시행일을 새로 적습니다.</p>
+
+<h2>8. 문의</h2>
+<p>개인정보 문의: <a href="mailto:thsxogud1123@gmail.com">thsxogud1123@gmail.com</a></p>
+</main>
+</body>
+</html>
