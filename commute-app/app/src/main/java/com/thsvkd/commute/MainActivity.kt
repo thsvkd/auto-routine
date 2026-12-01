@@ -37,8 +37,9 @@ class MainActivity : Activity() {
             EditText(this).apply {
                 this.hint = hint
                 setText(value.orEmpty())
-                inputType = type
+                // isSingleLine 이 비밀번호 가림을 덮어쓰므로 inputType 을 나중에 준다.
                 isSingleLine = true
+                inputType = type
             }.also { column.addView(it) }
 
         val decimal = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or InputType.TYPE_NUMBER_FLAG_SIGNED
@@ -86,6 +87,8 @@ class MainActivity : Activity() {
     private fun showStatus(extra: String?) {
         val watching = registerGeofence(this)
         status.text = buildString {
+            // 전송 결과를 먼저 보여 준다. 실패했는데 "감시 중"만 눈에 들어오면 성공으로 착각한다.
+            if (extra != null) append(extra).append("\n\n")
             append(
                 when {
                     Prefs(this@MainActivity).config() == null -> "설정을 모두 채우고 저장해 주세요."
@@ -97,7 +100,6 @@ class MainActivity : Activity() {
                     else -> "지오펜스를 걸지 못했습니다."
                 }
             )
-            if (extra != null) append("\n\n").append(extra)
         }
     }
 
